@@ -31,7 +31,6 @@ The Airtable table should include these fields:
 - `created_at`
 - `source`
 - `user_agent`
-- `status`
 
 ## Deploy
 

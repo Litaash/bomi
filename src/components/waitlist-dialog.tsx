@@ -17,6 +17,7 @@ import {
   type WaitlistCountEvent,
   waitlistCountEventName,
 } from "@/lib/waitlist-events";
+import { fireWaitlistConfetti } from "@/lib/confetti";
 
 type WaitlistDialogProps = {
   compactOnMobile?: boolean;
@@ -88,9 +89,7 @@ export function WaitlistDialog({
             )}
           </div>
           <DialogTitle className="text-xl leading-tight">
-            {signupResult
-              ? "You're on the waitlist"
-              : "Join the QuizCraft AI waitlist"}
+            {signupResult ? "You're in!" : "Join the QuizCraft AI waitlist"}
           </DialogTitle>
           {!signupResult && (
             <DialogDescription className="mx-auto max-w-sm leading-6">
@@ -117,6 +116,7 @@ export function WaitlistDialog({
               onSuccess={(result) => {
                 setDisplayCount(result.count);
                 setSignupResult(result);
+                void fireWaitlistConfetti();
               }}
             />
           </div>
